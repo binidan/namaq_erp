@@ -1,0 +1,1427 @@
+/* ==========================================================================
+   Namaq ERP - Standalone Bespoke SaaS Theme (Frappe v16)
+   Applies globally across Desk: Sidebar, Navbar, Forms, Lists, Reports,
+   Dashboards, Modals, Mobile Sheet, and Login Page.
+   Scoped to :root:not([data-theme="dark"]) so Dark Mode stays intact.
+   ========================================================================== */
+
+:root,
+html[data-theme="light"],
+html[data-theme="automatic"],
+:root:not([data-theme="dark"]) {
+	--font-stack: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+	/* Brand & Palette */
+	--namaq-accent: #2563eb;
+	--namaq-accent-hover: #1d4ed8;
+	--namaq-accent-soft: #eff6ff;
+	--namaq-sidebar-bg: #1e293b;
+	--namaq-sidebar-hover: rgba(148, 163, 184, 0.14);
+	--namaq-sidebar-border: rgba(148, 163, 184, 0.18);
+	--namaq-ink: #0f172a;
+	--namaq-muted: #64748b;
+	--namaq-border: #e2e8f0;
+	--namaq-canvas: #f1f5f9;
+	--namaq-surface-subtle: #f8fafc;
+
+	/* Frappe / Espresso Token Overrides */
+	--primary: #2563eb !important;
+	--btn-primary: #2563eb !important;
+	--desk-sidebar-bg: var(--namaq-sidebar-bg);
+	--surface-sidebar: var(--namaq-sidebar-bg);
+	--control-bg: #ffffff;
+	--control-bg-on-gray: #ffffff;
+	--border-color: var(--namaq-border);
+	--outline-gray-1: var(--namaq-border);
+	--radius: 8px;
+	--border-radius: 8px;
+	--border-radius-sm: 6px;
+}
+
+/* ---------- Refined Slate-Navy SaaS Sidebar & Dock ---------- */
+:root:not([data-theme="dark"]) .body-sidebar {
+	background: linear-gradient(180deg, #1e293b 0%, #172033 100%);
+	border-right: 1px solid var(--namaq-sidebar-border);
+	box-shadow: 2px 0 12px rgba(15, 23, 42, 0.08);
+	color: #e2e8f0;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .sidebar-header,
+:root:not([data-theme="dark"]) .body-sidebar .sidebar-header .workspace-title,
+:root:not([data-theme="dark"]) .body-sidebar .sidebar-header button,
+:root:not([data-theme="dark"]) .body-sidebar .sidebar-header svg {
+	color: #f8fafc !important;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .sidebar-header {
+	border-bottom: 1px solid var(--namaq-sidebar-border);
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .divider {
+	border-color: var(--namaq-sidebar-border);
+	background-color: var(--namaq-sidebar-border);
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .standard-items-band {
+	padding: 8px 10px 4px;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .standard-items-band .standard-sidebar-item {
+	background: rgba(30, 41, 59, 0.75);
+	border: 1px solid var(--namaq-sidebar-border);
+	border-radius: 8px;
+	margin-bottom: 4px;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item {
+	border-radius: 8px;
+	margin-bottom: 2px;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item .item-anchor {
+	color: #cbd5e1;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item .sidebar-item-icon svg {
+	color: #93c5fd;
+	stroke: #93c5fd;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item .sidebar-item-control .drop-icon svg {
+	color: #94a3b8;
+	stroke: #94a3b8;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item:not(.active-sidebar):hover {
+	background-color: var(--namaq-sidebar-hover);
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item:not(.active-sidebar):hover .item-anchor,
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item:not(.active-sidebar):hover .sidebar-item-label {
+	color: #ffffff;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item:not(.active-sidebar):hover .sidebar-item-icon svg {
+	color: #bfdbfe;
+	stroke: #bfdbfe;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item.active-sidebar,
+:root:not([data-theme="dark"]) .body-sidebar .active-sidebar {
+	background: rgba(59, 130, 246, 0.2);
+	border: 1px solid rgba(96, 165, 250, 0.35);
+	box-shadow: inset 3px 0 0 #3b82f6;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .active-sidebar .item-anchor,
+:root:not([data-theme="dark"]) .body-sidebar .active-sidebar .sidebar-item-label {
+	color: #ffffff !important;
+	font-weight: 600;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .active-sidebar .sidebar-item-icon svg {
+	stroke: #60a5fa !important;
+	color: #60a5fa !important;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .section-break .sidebar-item-label {
+	font-size: 10.5px;
+	font-weight: 600;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	color: #94a3b8;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .sidebar-user-button {
+	background: #1e293b;
+	border: 1px solid rgba(148, 163, 184, 0.2);
+	border-radius: 10px;
+	padding: 6px 10px;
+	color: #e2e8f0;
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .sidebar-user-button:hover {
+	background: #26354d;
+	border-color: rgba(148, 163, 184, 0.35);
+}
+
+:root:not([data-theme="dark"]) .dock {
+	background: #162032;
+	border-right: 1px solid var(--namaq-sidebar-border);
+	box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+	--dock-bg: #162032;
+	--dock-ink: #94a3b8;
+	--dock-ink-hover: #ffffff;
+	--dock-ink-active: #ffffff;
+}
+
+:root:not([data-theme="dark"]) .dock .dock-item {
+	color: #93c5fd;
+	border-radius: 8px;
+}
+
+:root:not([data-theme="dark"]) .dock .dock-item svg {
+	color: #93c5fd;
+	stroke: #93c5fd;
+}
+
+:root:not([data-theme="dark"]) .dock .dock-item:hover {
+	background: rgba(148, 163, 184, 0.14);
+	color: #ffffff;
+}
+
+:root:not([data-theme="dark"]) .dock .dock-item.active,
+:root:not([data-theme="dark"]) .dock .dock-item[aria-current="page"] {
+	background: rgba(59, 130, 246, 0.22);
+	color: #ffffff;
+}
+
+:root:not([data-theme="dark"]) .dock .dock-item.active svg,
+:root:not([data-theme="dark"]) .dock .dock-item[aria-current="page"] svg {
+	color: #60a5fa;
+	stroke: #60a5fa;
+}
+
+/* ---------- Top Navbar & Page Header ---------- */
+:root:not([data-theme="dark"]) .navbar {
+	background-color: rgba(255, 255, 255, 0.94);
+	backdrop-filter: blur(8px);
+	border-bottom: 1px solid var(--namaq-border);
+	box-shadow: none;
+}
+
+:root:not([data-theme="dark"]) .navbar .awesomplete input,
+:root:not([data-theme="dark"]) .navbar .search-bar input {
+	background-color: var(--namaq-surface-subtle);
+	border: 1px solid var(--namaq-border);
+	border-radius: 8px;
+	transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+:root:not([data-theme="dark"]) .navbar .awesomplete input:focus,
+:root:not([data-theme="dark"]) .navbar .search-bar input:focus {
+	background-color: #ffffff;
+	border-color: var(--namaq-accent);
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+:root:not([data-theme="dark"]) .page-head {
+	background: rgba(255, 255, 255, 0.92);
+	backdrop-filter: blur(8px);
+	border-bottom: 1px solid var(--namaq-border);
+}
+
+/* ---------- Buttons & Badges ---------- */
+html:not([data-theme="dark"]) .btn.btn-primary,
+html:not([data-theme="dark"]) .btn.primary-action,
+html:not([data-theme="dark"]) .btn.btn-primary:focus,
+html:not([data-theme="dark"]) .btn.primary-action:focus,
+html:not([data-theme="dark"]) .btn.btn-primary:active,
+html:not([data-theme="dark"]) .btn.primary-action:active {
+	background-color: var(--namaq-accent) !important;
+	border-color: var(--namaq-accent) !important;
+	color: #ffffff !important;
+	border-radius: 8px;
+	font-weight: 500;
+	box-shadow: 0 1px 2px rgba(37, 99, 235, 0.22);
+	transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+html:not([data-theme="dark"]) .btn.btn-primary:hover,
+html:not([data-theme="dark"]) .btn.primary-action:hover {
+	background-color: var(--namaq-accent-hover) !important;
+	border-color: var(--namaq-accent-hover) !important;
+}
+
+:root:not([data-theme="dark"]) .btn-default,
+:root:not([data-theme="dark"]) .btn-secondary {
+	background-color: #ffffff;
+	border: 1px solid var(--namaq-border);
+	color: var(--namaq-ink);
+	border-radius: 8px;
+	font-weight: 500;
+}
+
+:root:not([data-theme="dark"]) .btn-default:hover,
+:root:not([data-theme="dark"]) .btn-secondary:hover {
+	background-color: var(--namaq-surface-subtle);
+	border-color: #cbd5e1;
+}
+
+:root:not([data-theme="dark"]) .btn-xs,
+:root:not([data-theme="dark"]) .btn-sm {
+	border-radius: 6px;
+}
+
+:root:not([data-theme="dark"]) .indicator-pill {
+	border-radius: 999px;
+	font-weight: 500;
+}
+
+/* ---------- Dropdowns & Autocomplete ---------- */
+:root:not([data-theme="dark"]) .dropdown-menu,
+:root:not([data-theme="dark"]) .awesomplete > ul {
+	background-color: #ffffff;
+	border: 1px solid var(--namaq-border);
+	border-radius: 10px;
+	padding: 6px;
+	box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+}
+
+:root:not([data-theme="dark"]) .dropdown-menu .dropdown-item,
+:root:not([data-theme="dark"]) .awesomplete > ul > li {
+	border-radius: 6px;
+	padding: 6px 10px;
+	font-size: 13px;
+	color: var(--namaq-ink);
+	transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+:root:not([data-theme="dark"]) .dropdown-menu .dropdown-item:hover,
+:root:not([data-theme="dark"]) .dropdown-menu .dropdown-item:focus,
+:root:not([data-theme="dark"]) .awesomplete > ul > li:hover,
+:root:not([data-theme="dark"]) .awesomplete > ul > li[aria-selected="true"] {
+	background-color: var(--namaq-accent-soft);
+	color: var(--namaq-accent);
+}
+
+/* ---------- Canvas, Card-on-Canvas Forms & Inputs ---------- */
+:root:not([data-theme="dark"]) .page-container,
+:root:not([data-theme="dark"]) .page-body {
+	background-color: var(--namaq-canvas);
+}
+
+:root:not([data-theme="dark"]) .std-form-layout > .form-layout > .form-page {
+	background-color: transparent;
+	border: none;
+	box-shadow: none;
+}
+
+:root:not([data-theme="dark"]) .std-form-layout > .form-layout > .form-page > .form-section {
+	background-color: #ffffff;
+	border: 1px solid var(--namaq-border);
+	border-radius: 12px;
+	padding: 18px 22px;
+	margin-bottom: 14px;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+:root:not([data-theme="dark"]) .form-section .section-head {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--namaq-ink);
+	letter-spacing: -0.01em;
+}
+
+:root:not([data-theme="dark"]) .frappe-control .control-input .form-control,
+:root:not([data-theme="dark"]) .frappe-control .control-input select.form-control,
+:root:not([data-theme="dark"]) .frappe-control .control-input textarea.form-control {
+	background-color: #ffffff;
+	border: 1px solid var(--namaq-border);
+	border-radius: 7px;
+	color: var(--namaq-ink);
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+:root:not([data-theme="dark"]) .frappe-control .control-input .form-control:hover {
+	border-color: #cbd5e1;
+}
+
+:root:not([data-theme="dark"]) .frappe-control .control-input .form-control:focus {
+	background-color: #ffffff;
+	border-color: var(--namaq-accent);
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+:root:not([data-theme="dark"]) .frappe-control .control-value.like-disabled-input {
+	background-color: var(--namaq-surface-subtle);
+	border: 1px solid #e2e8f0;
+	border-radius: 7px;
+}
+
+:root:not([data-theme="dark"]) .frappe-control .control-label {
+	font-size: 12px;
+	font-weight: 500;
+	color: #475569;
+	margin-bottom: 4px;
+}
+
+/* ---------- Transaction Status Stepper ---------- */
+.namaq-status-stepper {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	background: #ffffff;
+	border: 1px solid var(--namaq-border);
+	border-radius: 10px;
+	padding: 10px 16px;
+	margin-bottom: 14px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+	flex-wrap: wrap;
+}
+
+.namaq-step {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 12px;
+	font-weight: 500;
+	color: #94a3b8;
+}
+
+.namaq-step-dot {
+	width: 20px;
+	height: 20px;
+	border-radius: 999px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 11px;
+	font-weight: 600;
+	background: #f1f5f9;
+	color: #64748b;
+	border: 1px solid #e2e8f0;
+}
+
+.namaq-step.is-done {
+	color: #0f172a;
+}
+
+.namaq-step.is-done .namaq-step-dot {
+	background: #dcfce7;
+	color: #15803d;
+	border-color: #bbf7d0;
+}
+
+.namaq-step.is-active {
+	color: var(--namaq-accent);
+	font-weight: 600;
+}
+
+.namaq-step.is-active .namaq-step-dot {
+	background: var(--namaq-accent);
+	color: #ffffff;
+	border-color: var(--namaq-accent);
+}
+
+.namaq-step.is-cancelled {
+	color: #dc2626;
+	font-weight: 600;
+}
+
+.namaq-step.is-cancelled .namaq-step-dot {
+	background: #fee2e2;
+	color: #dc2626;
+	border-color: #fecaca;
+}
+
+.namaq-step-sep {
+	flex: 1;
+	min-width: 16px;
+	max-width: 48px;
+	height: 1px;
+	background: #e2e8f0;
+}
+
+/* ---------- Child Tables, List Views, Reports & Dashboards ---------- */
+:root:not([data-theme="dark"]) .form-grid {
+	border: 1px solid var(--namaq-border);
+	border-radius: 10px;
+	overflow: hidden;
+}
+
+:root:not([data-theme="dark"]) .form-grid .grid-heading-row {
+	background-color: var(--namaq-surface-subtle);
+	border-bottom: 1px solid var(--namaq-border);
+	color: #475569;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+:root:not([data-theme="dark"]) .form-grid .grid-row:hover {
+	background-color: #f8fafc;
+}
+
+:root:not([data-theme="dark"]) .layout-main-section.frappe-card,
+:root:not([data-theme="dark"]) .frappe-list,
+:root:not([data-theme="dark"]) .report-wrapper,
+:root:not([data-theme="dark"]) .widget {
+	background-color: #ffffff;
+	border: 1px solid var(--namaq-border);
+	border-radius: 12px;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+/* List / Index Pages (Quotation, Sales Order, Item, Stock Entry, etc.) */
+:root:not([data-theme="dark"]) .layout-main-section.frappe-card:has(.frappe-list),
+:root:not([data-theme="dark"]) .layout-main-section:has(.frappe-list) {
+	background-color: #ffffff;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
+	overflow: hidden;
+}
+
+:root:not([data-theme="dark"]) .page-form.list-page-form {
+	background-color: #f9fafb;
+	border: none;
+	border-bottom: 1px solid #eaecf0;
+	border-radius: 0;
+	padding: 12px 16px;
+	margin-bottom: 0;
+	box-shadow: none;
+}
+
+:root:not([data-theme="dark"]) .page-form.list-page-form .standard-filter-section .form-control,
+:root:not([data-theme="dark"]) .page-form.list-page-form .standard-filter-section input,
+:root:not([data-theme="dark"]) .page-form.list-page-form .standard-filter-section select {
+	height: 32px;
+	background-color: #ffffff;
+	border: 1px solid #d0d5dd;
+	border-radius: 8px;
+	color: var(--namaq-ink);
+	font-size: 12.5px;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+:root:not([data-theme="dark"]) .page-form.list-page-form .standard-filter-section .form-control:focus,
+:root:not([data-theme="dark"]) .page-form.list-page-form .standard-filter-section input:focus {
+	background-color: #ffffff;
+	border-color: #2563eb;
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Seamlessly attach ≈ like-filter buttons to their inputs */
+:root:not([data-theme="dark"]) .page-form.list-page-form .standard-filter-section .form-group:has(.btn),
+:root:not([data-theme="dark"]) .page-form.list-page-form .standard-filter-section .input-group {
+	display: flex;
+	align-items: center;
+}
+
+:root:not([data-theme="dark"]) .page-form.list-page-form .standard-filter-section .form-group:has(.btn) .form-control {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+:root:not([data-theme="dark"]) .page-form.list-page-form .standard-filter-section .form-group .btn {
+	height: 32px;
+	border: 1px solid #d0d5dd;
+	border-left: none;
+	border-radius: 0 8px 8px 0;
+	background-color: #ffffff;
+	color: #667085;
+	margin-left: 0;
+}
+
+:root:not([data-theme="dark"]) .frappe-list {
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	overflow: visible;
+}
+
+:root:not([data-theme="dark"]) .frappe-list .result,
+:root:not([data-theme="dark"]) .frappe-list .result-container {
+	min-height: auto !important;
+}
+
+:root:not([data-theme="dark"]) .list-row-head {
+	background-color: #ffffff;
+	border-bottom: 1px solid #eaecf0;
+	border-radius: 0;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: #667085;
+	padding-top: 10px;
+	padding-bottom: 10px;
+	height: auto;
+}
+
+:root:not([data-theme="dark"]) .list-row-head .list-row-col,
+:root:not([data-theme="dark"]) .list-row-head .list-row-col::after,
+:root:not([data-theme="dark"]) .list-row-head .list-row-col::before {
+	border-right: none !important;
+	border-left: none !important;
+	background-image: none !important;
+}
+
+:root:not([data-theme="dark"]) .list-row-head .list-row-col .resize-handle {
+	opacity: 0;
+}
+
+:root:not([data-theme="dark"]) .list-row-container {
+	border-bottom: 1px solid #f2f4f7;
+}
+
+:root:not([data-theme="dark"]) .list-row-container .list-row {
+	min-height: 52px;
+	height: 52px;
+	padding-top: 0;
+	padding-bottom: 0;
+	transition: background-color 0.1s ease;
+}
+
+:root:not([data-theme="dark"]) .list-row-container:hover .list-row {
+	background-color: #f8fafc;
+}
+
+:root:not([data-theme="dark"]) .list-row .text-right,
+:root:not([data-theme="dark"]) .list-row [data-fieldtype="Currency"] {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+}
+
+:root:not([data-theme="dark"]) .list-row .list-id,
+:root:not([data-theme="dark"]) .list-row .level-left > .list-row-col:last-child a {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 12.5px;
+	color: #475467;
+}
+
+:root:not([data-theme="dark"]) .list-row .indicator-pill {
+	border-radius: 9999px;
+}
+
+:root:not([data-theme="dark"]) .list-row-activity .comment-count,
+:root:not([data-theme="dark"]) .list-row-activity .list-row-like,
+:root:not([data-theme="dark"]) .list-row-activity .mx-2,
+:root:not([data-theme="dark"]) .list-row-head .list-liked-by-me {
+	display: none !important;
+}
+
+/* Simplify List View: hide complex "Where [field] [Equals] [value]" Filter button */
+:root:not([data-theme="dark"]) .page-form.list-page-form .filter-selector {
+	display: none !important;
+}
+
+:root:not([data-theme="dark"]) .frappe-list .list-paging-area {
+	background-color: #f9fafb;
+	border-top: 1px solid #eaecf0;
+	padding: 10px 16px;
+}
+
+:root:not([data-theme="dark"]) .frappe-list .list-paging-area .btn-paging {
+	border-radius: 6px;
+	border: 1px solid transparent;
+	color: #667085;
+}
+
+:root:not([data-theme="dark"]) .frappe-list .list-paging-area .btn-paging.btn-info {
+	background-color: #ffffff;
+	border: 1px solid #d0d5dd;
+	color: #101828;
+	font-weight: 600;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+
+/* Query Reports (Stock Ledger, Stock Balance, Stock Analytics, etc.) */
+:root:not([data-theme="dark"]) .page-container .layout-main-section:has(.report-wrapper) {
+	background-color: #ffffff;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
+	overflow: hidden;
+}
+
+:root:not([data-theme="dark"]) .page-form:not(.list-page-form) {
+	background-color: #f9fafb;
+	border: none;
+	border-bottom: 1px solid #eaecf0;
+	padding: 12px 16px;
+	align-items: center;
+}
+
+:root:not([data-theme="dark"]) .page-form:not(.list-page-form) .form-control,
+:root:not([data-theme="dark"]) .page-form:not(.list-page-form) input:not([type="checkbox"]),
+:root:not([data-theme="dark"]) .page-form:not(.list-page-form) select {
+	height: 32px;
+	background-color: #ffffff;
+	border: 1px solid #d0d5dd;
+	border-radius: 8px;
+	color: var(--namaq-ink);
+	font-size: 12.5px;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+:root:not([data-theme="dark"]) .page-form:not(.list-page-form) .form-control:focus,
+:root:not([data-theme="dark"]) .page-form:not(.list-page-form) input:not([type="checkbox"]):focus {
+	border-color: #2563eb;
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+:root:not([data-theme="dark"]) .page-form:not(.list-page-form) [data-fieldtype="Check"] {
+	display: flex;
+	align-items: center;
+	min-height: 32px;
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+:root:not([data-theme="dark"]) .page-form:not(.list-page-form) [data-fieldtype="Check"] input[type="checkbox"] {
+	width: 16px !important;
+	height: 16px !important;
+	min-height: 16px !important;
+	flex-shrink: 0;
+	border-radius: 4px;
+}
+
+:root:not([data-theme="dark"]) .report-wrapper {
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	padding: 0;
+}
+
+:root:not([data-theme="dark"]) .datatable {
+	border: none;
+	border-radius: 0;
+	overflow: hidden;
+	background: #ffffff;
+	font-size: 13px;
+}
+
+:root:not([data-theme="dark"]) .datatable .dt-header .dt-row-header .dt-cell--header {
+	background-color: #ffffff;
+	color: #667085;
+	font-weight: 600;
+	font-size: 11px;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	border-bottom: 1px solid #eaecf0;
+	border-right: none !important;
+}
+
+:root:not([data-theme="dark"]) .datatable .dt-header .dt-cell__resize-handle {
+	opacity: 0;
+}
+
+:root:not([data-theme="dark"]) .datatable .dt-row-filter,
+:root:not([data-theme="dark"]) .datatable .dt-row-filter .dt-cell {
+	height: 36px;
+	background-color: #f9fafb;
+	border-bottom: 1px solid #eaecf0;
+	border-right: none !important;
+}
+
+:root:not([data-theme="dark"]) .datatable .dt-row-filter .dt-cell__content {
+	display: flex;
+	align-items: center;
+	height: 100%;
+	padding-top: 2px;
+	padding-bottom: 2px;
+}
+
+:root:not([data-theme="dark"]) .datatable .dt-row-filter .dt-filter.dt-input {
+	height: 26px;
+	background-color: #ffffff;
+	border: 1px solid #d0d5dd;
+	border-radius: 6px;
+	font-size: 12px;
+	color: var(--namaq-ink);
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+:root:not([data-theme="dark"]) .datatable .dt-row-filter .dt-filter.dt-input:focus {
+	background-color: #ffffff;
+	border-color: #2563eb;
+	box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+:root:not([data-theme="dark"]) .datatable .dt-scrollable .dt-row {
+	height: 42px;
+}
+
+:root:not([data-theme="dark"]) .datatable .dt-scrollable .dt-cell {
+	height: 42px;
+	border-bottom: 1px solid #f2f4f7;
+	border-right: none !important;
+	color: var(--namaq-ink);
+}
+
+:root:not([data-theme="dark"]) .datatable .dt-scrollable .dt-cell__content {
+	display: flex;
+	align-items: center;
+	height: 100%;
+	font-variant-numeric: tabular-nums;
+}
+
+:root:not([data-theme="dark"]) .datatable .dt-scrollable .dt-row:hover .dt-cell {
+	background-color: #f8fafc;
+}
+
+:root:not([data-theme="dark"]) .datatable .dt-cell:last-child {
+	border-right: none !important;
+	border-left: none !important;
+	background-color: transparent !important;
+}
+
+:root:not([data-theme="dark"]) .datatable .dt-cell--focus .dt-cell__content {
+	box-shadow: inset 0 0 0 1.5px var(--namaq-accent);
+	border-radius: 4px;
+}
+
+:root:not([data-theme="dark"]) .datatable .dt-cell__content--col-0 {
+	color: var(--namaq-muted);
+	font-size: 12px;
+}
+
+:root:not([data-theme="dark"]) .datatable .dt-cell__content--col-1,
+:root:not([data-theme="dark"]) .datatable .dt-cell__content--col-2,
+:root:not([data-theme="dark"]) .datatable .dt-cell__content--col-2 a {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 12.5px;
+}
+
+:root:not([data-theme="dark"]) .datatable .dt-row.dt-row-totalRow .dt-cell {
+	background-color: #f9fafb;
+	border-top: 1px solid #eaecf0;
+	font-weight: 600;
+	color: var(--namaq-ink);
+}
+
+:root:not([data-theme="dark"]) .report-footer {
+	background-color: #f9fafb;
+	border-top: 1px solid #eaecf0;
+	padding: 10px 16px;
+	font-size: 12px;
+	color: #667085;
+}
+
+.grid-row .text-right,
+.list-row .text-right,
+[data-fieldtype="Currency"],
+[data-fieldtype="Float"],
+[data-fieldtype="Int"] {
+	font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Global Query Report: Collapsible Filters & Hidden Company ---------- */
+.page-form .namaq-hide-company {
+	display: none !important;
+}
+
+.page-form.namaq-filters-collapsed {
+	display: none !important;
+}
+
+.namaq-filter-toggle-btn.is-open {
+	background-color: #eff6ff !important;
+	border-color: #3b82f6 !important;
+	color: #1d4ed8 !important;
+}
+
+/* ---------- Branded Login Page & Kyralon Footer ---------- */
+:root:not([data-theme="dark"]) body:has(.for-login) {
+	background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1e3a8a 100%) fixed;
+	min-height: 100vh;
+	margin: 0;
+}
+
+:root:not([data-theme="dark"]) body:has(.for-login) .page-content-wrapper {
+	min-height: 100vh;
+	padding-top: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+:root:not([data-theme="dark"]) .for-login,
+:root:not([data-theme="dark"]) .for-forgot,
+:root:not([data-theme="dark"]) .for-login-with-email-link,
+:root:not([data-theme="dark"]) .for-signup,
+:root:not([data-theme="dark"]) .for-email-login,
+:root:not([data-theme="dark"]) .for-reset-password {
+	background: transparent;
+	min-height: auto;
+	width: 100%;
+	padding: 24px 16px;
+}
+
+:root:not([data-theme="dark"]) .for-login .page-card,
+:root:not([data-theme="dark"]) .for-forgot .page-card,
+:root:not([data-theme="dark"]) .for-login-with-email-link .page-card,
+:root:not([data-theme="dark"]) .for-signup .page-card,
+:root:not([data-theme="dark"]) .for-email-login .page-card,
+:root:not([data-theme="dark"]) .for-reset-password .page-card {
+	background-color: #ffffff;
+	border: 1px solid rgba(255, 255, 255, 0.15);
+	border-radius: 16px;
+	box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.4);
+	padding: 32px;
+}
+
+.powered-by,
+.page-card .powered-by {
+	font-size: 0 !important;
+}
+
+.powered-by::after,
+.page-card .powered-by::after {
+	content: "Powered by Kyralon";
+	font-size: 11px;
+	font-weight: 600;
+}
+
+/* ---------- Typography, Dashboard Cards, Graphs, Tabs, Modals & Timeline ---------- */
+:root:not([data-theme="dark"]) .page-head .title-text,
+:root:not([data-theme="dark"]) .widget .widget-head .widget-title {
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	color: var(--namaq-ink);
+}
+
+/* Dashboard KPI Number Cards & Chart Widgets */
+:root:not([data-theme="dark"]) .widget.number-widget-box {
+	padding: 16px 18px;
+	transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+:root:not([data-theme="dark"]) .widget.number-widget-box:hover {
+	transform: translateY(-1px);
+	border-color: #cbd5e1;
+	box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.08);
+}
+
+:root:not([data-theme="dark"]) .widget.number-widget-box .number {
+	font-variant-numeric: tabular-nums;
+	font-weight: 700;
+	letter-spacing: -0.025em;
+	color: var(--namaq-ink);
+}
+
+:root:not([data-theme="dark"]) .widget.dashboard-widget-box {
+	padding: 16px 18px;
+}
+
+:root:not([data-theme="dark"]) .frappe-chart .axis line,
+:root:not([data-theme="dark"]) .frappe-chart .chart-draw-area .line-horizontal {
+	stroke: #e2e8f0;
+}
+
+:root:not([data-theme="dark"]) .frappe-chart text {
+	fill: var(--namaq-muted);
+	font-family: var(--font-stack);
+}
+
+/* Form Tabs */
+:root:not([data-theme="dark"]) .form-tabs-list {
+	background: #ffffff;
+	border-bottom: 1px solid var(--namaq-border);
+	border-radius: 12px 12px 0 0;
+	padding: 0 12px;
+	margin-bottom: 12px;
+}
+
+:root:not([data-theme="dark"]) .form-tabs-list .nav-link {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--namaq-muted);
+	padding: 10px 14px;
+	transition: color 0.15s ease;
+}
+
+:root:not([data-theme="dark"]) .form-tabs-list .nav-link:hover {
+	color: var(--namaq-ink);
+}
+
+:root:not([data-theme="dark"]) .form-tabs-list .nav-link.active {
+	color: var(--namaq-accent);
+	font-weight: 600;
+	border-bottom: 2px solid var(--namaq-accent);
+}
+
+/* Modals & Dialogs */
+:root:not([data-theme="dark"]) .modal-content {
+	border: 1px solid var(--namaq-border);
+	border-radius: 14px;
+	box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.18);
+}
+
+:root:not([data-theme="dark"]) .modal-header {
+	background-color: var(--namaq-surface-subtle);
+	border-bottom: 1px solid var(--namaq-border);
+	border-radius: 14px 14px 0 0;
+	padding: 14px 20px;
+}
+
+:root:not([data-theme="dark"]) .modal-footer {
+	background-color: var(--namaq-surface-subtle);
+	border-top: 1px solid var(--namaq-border);
+	border-radius: 0 0 14px 14px;
+	padding: 12px 20px;
+}
+
+/* Timeline, Activity & Comment Box */
+:root:not([data-theme="dark"]) .comment-box .comment-input-wrapper,
+:root:not([data-theme="dark"]) .timeline-item .timeline-content {
+	background-color: #ffffff;
+	border: 1px solid var(--namaq-border);
+	border-radius: 10px;
+}
+
+/* Floating Toast Alerts */
+:root:not([data-theme="dark"]) .desk-alert {
+	border-radius: 10px;
+	border: 1px solid var(--namaq-border);
+	box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12);
+}
+
+/* ---------- Right-Aligned Invoice / Quotation Tax & Total Summary Card ---------- */
+.namaq-hidden-section {
+	display: none !important;
+}
+
+.namaq-invoice-summary-wrap {
+	width: 100%;
+	flex: 0 0 100%;
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 16px;
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px solid #eaecf0;
+}
+
+.namaq-toggle-tax-details {
+	color: #667085 !important;
+	font-size: 12px !important;
+	padding: 0 !important;
+	text-decoration: none !important;
+	white-space: nowrap;
+}
+
+.namaq-toggle-tax-details:hover {
+	color: var(--namaq-accent) !important;
+}
+
+.namaq-invoice-summary {
+	width: 100%;
+	max-width: 390px;
+	margin-left: auto;
+	background-color: #f9fafb;
+	border: 1px solid #e5e7eb;
+	border-radius: 10px;
+	padding: 14px 16px;
+}
+
+.namaq-summary-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	font-size: 13px;
+	color: #475467;
+	margin-bottom: 10px;
+}
+
+.namaq-summary-val {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	color: #101828;
+	white-space: nowrap;
+}
+
+.namaq-summary-tax-select-wrap {
+	flex: 1;
+	max-width: 220px;
+}
+
+.namaq-discount-inputs {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex: 1;
+	max-width: 220px;
+}
+
+.namaq-disc-input-wrap {
+	position: relative;
+	flex: 1;
+	display: flex;
+	align-items: center;
+}
+
+.namaq-disc-pct,
+.namaq-disc-amt {
+	height: 28px !important;
+	padding: 2px 8px !important;
+	font-size: 12.5px !important;
+	border-radius: 7px !important;
+	border: 1px solid #d0d5dd !important;
+	background-color: #ffffff !important;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.namaq-disc-pct {
+	padding-right: 20px !important;
+}
+
+.namaq-disc-unit {
+	position: absolute;
+	right: 7px;
+	font-size: 11px;
+	color: #667085;
+	pointer-events: none;
+}
+
+.namaq-summary-tax-select {
+	height: 30px !important;
+	padding: 2px 8px !important;
+	font-size: 12.5px !important;
+	border-radius: 7px !important;
+	border: 1px solid #d0d5dd !important;
+	background-color: #ffffff !important;
+}
+
+.namaq-summary-breakdown {
+	border-top: 1px dashed #e5e7eb;
+	border-bottom: 1px solid #e5e7eb;
+	padding: 8px 0;
+	margin: 8px 0 10px;
+}
+
+.namaq-summary-tax-line {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	font-size: 12px;
+	color: #667085;
+	line-height: 1.6;
+}
+
+.namaq-summary-tax-line.is-empty {
+	font-style: italic;
+}
+
+.namaq-summary-tax-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.namaq-summary-tax-right {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex-shrink: 0;
+}
+
+.namaq-remove-tax-btn {
+	border: none;
+	background: transparent;
+	color: #98a2b3;
+	font-size: 15px;
+	line-height: 1;
+	padding: 0 3px;
+	border-radius: 4px;
+	cursor: pointer;
+	transition: color 0.12s ease, background-color 0.12s ease;
+}
+
+.namaq-remove-tax-btn:hover {
+	color: #dc2626;
+	background-color: #fee2e2;
+}
+
+.namaq-add-tax-row {
+	margin-top: 6px;
+}
+
+.namaq-add-tax-select {
+	height: 28px !important;
+	padding: 2px 8px !important;
+	font-size: 12px !important;
+	border-radius: 6px !important;
+	border: 1px dashed #cbd5e1 !important;
+	background-color: #ffffff !important;
+	color: #475467 !important;
+}
+
+.namaq-summary-total {
+	margin-bottom: 0;
+	font-size: 15px;
+	font-weight: 700;
+	color: #101828;
+}
+
+.namaq-summary-total .namaq-summary-val {
+	font-size: 16px;
+	font-weight: 700;
+}
+
+@media (max-width: 767.98px) {
+	.namaq-invoice-summary-wrap {
+		flex-direction: column-reverse;
+		align-items: stretch;
+	}
+	.namaq-invoice-summary {
+		max-width: 100%;
+	}
+}
+
+/* ---------- Stock Balance Top KPI Summary Cards ---------- */
+.namaq-report-kpi-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	padding: 14px 16px;
+	background-color: #ffffff;
+	border-bottom: 1px solid #eaecf0;
+}
+
+.namaq-report-kpi-card {
+	flex: 1 1 200px;
+	max-width: 280px;
+	background-color: #f9fafb;
+	border: 1px solid #e5e7eb;
+	border-radius: 10px;
+	padding: 12px 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.namaq-report-kpi-label {
+	font-size: 11.5px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #667085;
+}
+
+.namaq-report-kpi-value {
+	font-size: 20px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: #101828;
+	font-variant-numeric: tabular-nums;
+}
+
+.namaq-hidden-filter {
+	display: none !important;
+}
+
+/* ---------- MultiSelectList Selected Item Highlight (Minimalist Blue) ---------- */
+:root:not([data-theme="dark"]) .multiselect-list .selectable-item {
+	border-radius: 6px;
+	margin: 2px 4px;
+	transition: background-color 0.12s ease;
+}
+
+:root:not([data-theme="dark"]) .multiselect-list .selectable-item.selected {
+	background-color: #eff6ff !important;
+	box-shadow: inset 3px 0 0 #2563eb;
+	color: #1e3a8a;
+}
+
+:root:not([data-theme="dark"]) .multiselect-list .selectable-item.selected .icon {
+	color: #2563eb;
+	stroke: #2563eb;
+}
+
+:root:not([data-theme="dark"]) .multiselect-list .selectable-item.selected:hover,
+:root:not([data-theme="dark"]) .multiselect-list .selectable-item.selected.highlighted {
+	background-color: #dbeafe !important;
+}
+
+:root:not([data-theme="dark"]) .multiselect-list .selectable-item:not(.selected):hover,
+:root:not([data-theme="dark"]) .multiselect-list .selectable-item:not(.selected).highlighted {
+	background-color: #f3f4f6;
+}
+
+/* ---------- Unified Top Navbar & Combined Brand Shell ---------- */
+.namaq-top-navbar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 1030;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	height: 52px;
+	padding: 0 20px 0 12px;
+	background: linear-gradient(90deg, #162032 0%, #1e293b 100%);
+	border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+	box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+}
+
+.namaq-top-navbar-left {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.namaq-brand-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	text-decoration: none !important;
+	padding: 4px;
+	border-radius: 8px;
+	transition: background-color 0.15s ease;
+}
+
+.namaq-brand-link:hover {
+	background-color: rgba(148, 163, 184, 0.16);
+}
+
+.namaq-brand-logo-wrap {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 8px;
+	background: #ffffff;
+	padding: 3px;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+}
+
+.namaq-brand-logo {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.namaq-top-navbar-right {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.namaq-nav-icon-btn {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 8px;
+	border: 1px solid transparent;
+	background: transparent;
+	color: #cbd5e1;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.namaq-nav-icon-btn svg {
+	color: #cbd5e1;
+	stroke: #cbd5e1;
+}
+
+.namaq-nav-icon-btn:hover {
+	background-color: rgba(148, 163, 184, 0.16);
+	color: #ffffff;
+}
+
+.namaq-nav-icon-btn:hover svg {
+	color: #ffffff;
+	stroke: #ffffff;
+}
+
+.namaq-notif-dot {
+	position: absolute;
+	top: 7px;
+	right: 7px;
+	width: 7px;
+	height: 7px;
+	border-radius: 999px;
+	background-color: #ef4444;
+	border: 1.5px solid #1e293b;
+}
+
+.namaq-nav-user {
+	position: relative;
+	margin-left: 6px;
+}
+
+.namaq-nav-user-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 34px;
+	padding: 2px 10px 2px 4px;
+	border-radius: 999px;
+	border: 1px solid rgba(148, 163, 184, 0.25);
+	background: rgba(51, 65, 85, 0.55);
+	color: #f8fafc;
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.namaq-nav-user-btn:hover,
+.namaq-nav-user-btn.user-menu-active {
+	background: rgba(51, 65, 85, 0.9);
+	border-color: rgba(96, 165, 250, 0.5);
+}
+
+.namaq-nav-user-btn svg {
+	color: #cbd5e1;
+	stroke: #cbd5e1;
+}
+
+.namaq-nav-user-name {
+	max-width: 140px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+@media (min-width: 768px) {
+	body.namaq-desk-shell {
+		padding-top: 52px !important;
+		box-sizing: border-box !important;
+		height: 100dvh !important;
+		overflow: hidden !important;
+	}
+
+	body.namaq-desk-shell .dock,
+	body.namaq-desk-shell .body-sidebar-container,
+	body.namaq-desk-shell .body-sidebar,
+	body.namaq-desk-shell .main-section {
+		height: calc(100dvh - 52px) !important;
+		max-height: calc(100dvh - 52px) !important;
+		margin-top: 0 !important;
+		margin-bottom: 0 !important;
+	}
+
+	body.namaq-desk-shell .main-section {
+		overflow-y: auto !important;
+		overflow-x: hidden !important;
+	}
+
+	body.namaq-desk-shell .sidebar-panel {
+		top: 52px !important;
+		height: calc(100dvh - 52px) !important;
+	}
+
+	body.namaq-desk-shell:not(.dock-pinned) .dock {
+		top: calc(50% + 26px) !important;
+		max-height: calc(100dvh - 76px) !important;
+	}
+
+	body.namaq-desk-shell .dock .dock-logo,
+	body.namaq-desk-shell .dock .dock-utilities,
+	body.namaq-desk-shell .dock .dock-user,
+	body.namaq-desk-shell .body-sidebar .standard-items-band,
+	body.namaq-desk-shell .body-sidebar .body-sidebar-bottom {
+		display: none !important;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.namaq-top-navbar {
+		display: none;
+	}
+}

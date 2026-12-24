@@ -20,6 +20,7 @@ app_license = "mit"
 # 		"has_permission": "namaq_erp.api.permission.has_app_permission",
 # 	}
 # ]
+boot_session = "namaq_erp.boot.boot_session"
 
 # The dock, the rail down the left of the desk, is a document rather than a hook. Author it in
 # Manage Dock on a developer-mode site and press Export to App, and it is written to
@@ -34,11 +35,11 @@ app_license = "mit"
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/namaq_erp/css/namaq_erp.css"
-# app_include_js = "/assets/namaq_erp/js/namaq_erp.js"
+app_include_css = "/assets/namaq_erp/css/namaq_erp.css?v=29"
+app_include_js = "/assets/namaq_erp/js/namaq_erp.js?v=27"
 
 # include js, css files in header of web template
-# web_include_css = "/assets/namaq_erp/css/namaq_erp.css"
+web_include_css = "/assets/namaq_erp/css/namaq_erp.css?v=29"
 # web_include_js = "/assets/namaq_erp/js/namaq_erp.js"
 
 # include custom scss in every website theme (without file extension ".scss")
@@ -159,13 +160,17 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Quotation": {
+		"validate": "namaq_erp.discount_limit.validate_max_discount",
+	},
+	"Sales Order": {
+		"validate": "namaq_erp.discount_limit.validate_max_discount",
+	},
+	"Sales Invoice": {
+		"validate": "namaq_erp.discount_limit.validate_max_discount",
+	},
+}
 
 # Scheduled Tasks
 # ---------------
