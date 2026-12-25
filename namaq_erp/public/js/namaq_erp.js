@@ -952,13 +952,135 @@
 		}
 	};
 
+	const launchDirectItemImageUpload = (uploader) => {
+		const $modal = uploader?.dialog?.$wrapper;
+		if (!$modal || !$modal.length) return;
+
+		$modal.addClass("namaq-silent-upload-modal");
+
+		const fileInput = $modal.find('input[type="file"]').get(0);
+		if (!fileInput) {
+			$modal.removeClass("namaq-silent-upload-modal");
+			return;
+		}
+
+		let handled = false;
+		const cleanup = () => {
+			if (handled) return;
+			handled = true;
+			uploader.dialog?.hide?.();
+		};
+
+		$(fileInput).one("change", () => {
+			if (!fileInput.files || !fileInput.files.length) {
+				cleanup();
+				return;
+			}
+			handled = true;
+			// Wait a tick for FileUploader.vue add_files() to register the file, then upload immediately
+			setTimeout(() => {
+				try {
+					uploader.upload_files();
+				} catch (e) {
+					$modal.removeClass("namaq-silent-upload-modal");
+				}
+			}, 80);
+		});
+
+		$(fileInput).one("cancel", cleanup);
+
+		$(window).one("focus", () => {
+			setTimeout(() => {
+				if (!handled && (!fileInput.files || !fileInput.files.length)) {
+					cleanup();
+				}
+			}, 300);
+		});
+
+		fileInput.click();
+	};
+
+	const patchItemDirectImageUpload = () => {
+		const proto = frappe.ui?.form?.ControlAttachImage?.prototype;
+		if (!proto || proto._namaqDirectUploadPatched) return;
+
+		const origAttachClick = proto.on_attach_click;
+		proto.on_attach_click = function () {
+			const res = origAttachClick.apply(this, arguments);
+			if (this.doctype === "Item" && this.df?.fieldname === "image" && this.file_uploader) {
+				launchDirectItemImageUpload(this.file_uploader);
+			}
+			return res;
+		};
+		proto._namaqDirectUploadPatched = true;
+	};
+
+	const renderGridItemThumbnails = (frm) => {
+		try {
+			const gridRows = frm?.fields_dict?.items?.grid?.grid_rows;
+			if (!Array.isArray(gridRows)) return;
+
+			gridRows.forEach((gridRow) => {
+				const $cell = $(gridRow.row).find('[data-fieldname="item_code"]').first();
+				if (!$cell.length) return;
+
+				const imgUrl = gridRow.doc?.image;
+				if (!imgUrl) {
+					$cell.removeClass("namaq-has-item-thumb").children(".namaq-grid-item-thumb").remove();
+					return;
+				}
+
+				const safeSrc = frappe.utils.escape_html(imgUrl);
+				const safeAlt = frappe.utils.escape_html(
+					gridRow.doc?.item_name || gridRow.doc?.item_code || ""
+				);
+				const titleText = gridRow.doc?.item_code
+					? `${gridRow.doc.item_code}${gridRow.doc.item_name ? ` — ${gridRow.doc.item_name}` : ""}`
+					: safeAlt;
+
+				let $thumb = $cell.children(".namaq-grid-item-thumb");
+				if (!$thumb.length) {
+					$thumb = $(
+						`<img class="namaq-grid-item-thumb" src="${safeSrc}" alt="${safeAlt}" title="${__("Click to preview")}" onerror="this.style.display='none'" />`
+					);
+					$thumb.on("click", (e) => {
+						e.preventDefault();
+						e.stopPropagation();
+						const currentSrc = $thumb.attr("src");
+						if (!currentSrc) return;
+						const d = new frappe.ui.Dialog({
+							title: frappe.utils.escape_html($thumb.data("preview-title") || ""),
+							size: "large",
+						});
+						d.$body.html(
+							`<div class="namaq-thumb-preview-wrap">
+								<img class="namaq-thumb-preview-img" src="${frappe.utils.escape_html(currentSrc)}" alt="" />
+							</div>`
+						);
+						d.show();
+					});
+					$cell.addClass("namaq-has-item-thumb").prepend($thumb);
+				} else if ($thumb.attr("src") !== imgUrl) {
+					$thumb.attr({ src: imgUrl, alt: safeAlt }).show();
+				}
+				$thumb.data("preview-title", titleText);
+			});
+		} catch (e) {
+			// Never interrupt grid rendering
+		}
+	};
+
 	const scheduleSummaryRender = (frm) => {
 		clearTimeout(frm._namaqSummaryTimer);
-		frm._namaqSummaryTimer = setTimeout(() => renderInvoiceSummary(frm), 80);
+		frm._namaqSummaryTimer = setTimeout(() => {
+			renderInvoiceSummary(frm);
+			renderGridItemThumbnails(frm);
+		}, 80);
 	};
 
 	$(function () {
 		applyNamaqPolish();
+		patchItemDirectImageUpload();
 		setTimeout(setupTopNavbar, 150);
 		$(document).on("shown.bs.dropdown click", ".menu-btn-group, .custom-btn-group, .dropdown-help", () => {
 			setTimeout(applyNamaqPolish, 20);
