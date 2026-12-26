@@ -1070,6 +1070,55 @@
 		}
 	};
 
+	const companyDefaultWarehouseCache = {};
+
+	const prefillDefaultSourceWarehouse = async (frm) => {
+		try {
+			if (
+				!frm.is_new() ||
+				frm._namaqWarehousePrefilled ||
+				!frm.fields_dict?.set_warehouse ||
+				frm.doc.set_warehouse ||
+				!frm.doc.company
+			) {
+				return;
+			}
+
+			const hasMappedItems = (frm.doc.items || []).some(
+				(r) => r.item_code || r.sales_order || r.delivery_note || r.purchase_order || r.purchase_receipt
+			);
+			if (hasMappedItems) return;
+
+			frm._namaqWarehousePrefilled = true;
+
+			let defaultWh = frappe.defaults?.get_user_default?.("Warehouse");
+			const userWhList = frappe.defaults?.get_user_defaults?.("Warehouse") || [];
+
+			if (!defaultWh && userWhList.length === 1) {
+				defaultWh = userWhList[0];
+			}
+
+			if (!defaultWh) {
+				if (!(frm.doc.company in companyDefaultWarehouseCache)) {
+					const res = await frappe.db.get_value("Company", frm.doc.company, "default_warehouse");
+					companyDefaultWarehouseCache[frm.doc.company] = res?.message?.default_warehouse || "";
+				}
+				const companyWh = companyDefaultWarehouseCache[frm.doc.company];
+				if (!userWhList.length || userWhList.includes(companyWh)) {
+					defaultWh = companyWh;
+				} else {
+					defaultWh = userWhList[0];
+				}
+			}
+
+			if (defaultWh && !frm.doc.set_warehouse) {
+				frm.set_value("set_warehouse", defaultWh);
+			}
+		} catch (e) {
+			// Never interrupt form loading
+		}
+	};
+
 	const scheduleSummaryRender = (frm) => {
 		clearTimeout(frm._namaqSummaryTimer);
 		frm._namaqSummaryTimer = setTimeout(() => {
@@ -1135,6 +1184,7 @@
 					hookTaxCalculation(frm);
 					scheduleSummaryRender(frm);
 					addDirectPdfButton(frm);
+					prefillDefaultSourceWarehouse(frm);
 				},
 				taxes_and_charges(frm) {
 					scheduleSummaryRender(frm);

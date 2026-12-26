@@ -36,7 +36,7 @@ boot_session = "namaq_erp.boot.boot_session"
 
 # include js, css files in header of desk.html
 app_include_css = "/assets/namaq_erp/css/namaq_erp.css?v=33"
-app_include_js = "/assets/namaq_erp/js/namaq_erp.js?v=30"
+app_include_js = "/assets/namaq_erp/js/namaq_erp.js?v=32"
 
 # include js, css files in header of web template
 web_include_css = "/assets/namaq_erp/css/namaq_erp.css?v=33"
