@@ -1119,11 +1119,54 @@
 		}
 	};
 
+	const prefillSalesInvoicePayment = (frm, targetCdt, targetCdn) => {
+		try {
+			if (!frm || frm.doctype !== "Sales Invoice" || frm.doc.docstatus !== 0 || !frm.doc.is_pos) {
+				return;
+			}
+			const grandTotal = flt(frm.doc.grand_total);
+			if (grandTotal <= 0) return;
+
+			const payments = frm.doc.payments || [];
+			if (targetCdt && targetCdn) {
+				const row = locals[targetCdt]?.[targetCdn];
+				if (!row || flt(row.amount) !== 0) return;
+				const otherTotal = payments.reduce(
+					(sum, r) => (r.name === targetCdn ? sum : sum + flt(r.amount)),
+					0
+				);
+				const remaining = Math.max(0, flt(grandTotal - otherTotal));
+				if (remaining > 0) {
+					row._namaqAutoFilled = true;
+					row._namaqSettingAuto = true;
+					frappe.model.set_value(targetCdt, targetCdn, "amount", remaining);
+					row._namaqSettingAuto = false;
+				}
+				return;
+			}
+
+			if (payments.length === 1) {
+				const row = payments[0];
+				if (!row._namaqManualAmount && (flt(row.amount) === 0 || row._namaqAutoFilled)) {
+					if (flt(row.amount) !== grandTotal) {
+						row._namaqAutoFilled = true;
+						row._namaqSettingAuto = true;
+						frappe.model.set_value(row.doctype, row.name, "amount", grandTotal);
+						row._namaqSettingAuto = false;
+					}
+				}
+			}
+		} catch (e) {
+			// Never interrupt invoice payment calculation
+		}
+	};
+
 	const scheduleSummaryRender = (frm) => {
 		clearTimeout(frm._namaqSummaryTimer);
 		frm._namaqSummaryTimer = setTimeout(() => {
 			renderInvoiceSummary(frm);
 			renderGridItemThumbnails(frm);
+			prefillSalesInvoicePayment(frm);
 		}, 80);
 	};
 
@@ -1224,6 +1267,47 @@
 					scheduleSummaryRender(frm);
 				},
 			});
+		});
+		frappe.ui.form.on("Quotation", {
+			refresh(frm) {
+				setTimeout(() => {
+					frm.remove_custom_button(__("Sales Order"), __("Create"));
+					if (frm.doc.docstatus === 1 && !["Lost", "Ordered"].includes(frm.doc.status)) {
+						frm.add_custom_button(
+							__("Sales Invoice"),
+							() => {
+								frappe.model.open_mapped_doc({
+									method: "erpnext.selling.doctype.quotation.quotation.make_sales_invoice",
+									frm,
+								});
+							},
+							__("Create")
+						);
+					}
+				}, 50);
+			},
+		});
+
+		frappe.ui.form.on("Sales Invoice", {
+			is_pos(frm) {
+				setTimeout(() => prefillSalesInvoicePayment(frm), 80);
+			},
+		});
+
+		frappe.ui.form.on("Sales Invoice Payment", {
+			payments_add(frm, cdt, cdn) {
+				prefillSalesInvoicePayment(frm, cdt, cdn);
+			},
+			mode_of_payment(frm, cdt, cdn) {
+				prefillSalesInvoicePayment(frm, cdt, cdn);
+			},
+			amount(frm, cdt, cdn) {
+				const row = locals[cdt]?.[cdn];
+				if (row && !row._namaqSettingAuto) {
+					row._namaqManualAmount = true;
+					row._namaqAutoFilled = false;
+				}
+			},
 		});
 	});
 })();
