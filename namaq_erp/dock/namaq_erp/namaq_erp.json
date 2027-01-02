@@ -1,0 +1,24 @@
+{
+ "app": "namaq_erp",
+ "creation": "2026-12-28 11:25:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "users",
+   "link_to": "Team & Access",
+   "link_type": "Sidebar",
+   "title": "Team & Access"
+  }
+ ],
+ "modified": "2026-12-28 11:25:00.000000",
+ "modified_by": "Administrator",
+ "mount_on": "erpnext",
+ "name": "namaq_erp",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}

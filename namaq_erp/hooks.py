@@ -35,11 +35,11 @@ boot_session = "namaq_erp.boot.boot_session"
 # ------------------
 
 # include js, css files in header of desk.html
-app_include_css = "/assets/namaq_erp/css/namaq_erp.css?v=33"
-app_include_js = "/assets/namaq_erp/js/namaq_erp.js?v=34"
+app_include_css = "/assets/namaq_erp/css/namaq_erp.css?v=40"
+app_include_js = "/assets/namaq_erp/js/namaq_erp.js?v=45"
 
 # include js, css files in header of web template
-web_include_css = "/assets/namaq_erp/css/namaq_erp.css?v=33"
+web_include_css = "/assets/namaq_erp/css/namaq_erp.css?v=40"
 # web_include_js = "/assets/namaq_erp/js/namaq_erp.js"
 
 # include custom scss in every website theme (without file extension ".scss")
@@ -169,8 +169,33 @@ doc_events = {
 	},
 	"Sales Invoice": {
 		"validate": "namaq_erp.discount_limit.validate_max_discount",
+		"on_submit": "namaq_erp.low_stock.check_low_stock_on_submit",
+	},
+	"Delivery Note": {
+		"on_submit": "namaq_erp.low_stock.check_low_stock_on_submit",
+	},
+	"Stock Entry": {
+		"on_submit": "namaq_erp.low_stock.check_low_stock_on_submit",
+	},
+	"Purchase Invoice": {
+		"before_validate": "namaq_erp.purchase_invoice_hooks.sync_expense_account_silently",
+	},
+	"Item": {
+		"onload": "namaq_erp.item_price_sync.populate_item_standard_rate",
+		"on_update": "namaq_erp.item_price_sync.sync_item_selling_price",
+	},
+	"User": {
+		"validate": "namaq_erp.role_module_sync.sync_user_module_profile",
+	},
+	"Role Profile": {
+		"on_update": "namaq_erp.role_module_sync.sync_users_on_role_profile_update",
 	},
 }
+
+after_migrate = [
+	"namaq_erp.low_stock.ensure_min_stock_field",
+	"namaq_erp.role_module_sync.ensure_role_profile_module_field",
+]
 
 # Scheduled Tasks
 # ---------------

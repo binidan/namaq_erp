@@ -1,0 +1,64 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2027-01-01 16:27:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "max_discount_allowed",
+  "column_break_rules",
+  "min_stock_qty"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "description": "Maximum allowed additional discount percentage on Quotations, Sales Orders, and Sales Invoices (0 disables the limit).",
+   "fieldname": "max_discount_allowed",
+   "fieldtype": "Float",
+   "label": "Max Additional Discount Allowed (%)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_rules",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Global minimum total stock quantity per item across all warehouses. Items below this total trigger a low-stock warning (0 disables warnings).",
+   "fieldname": "min_stock_qty",
+   "fieldtype": "Float",
+   "label": "Minimum Stock Qty",
+   "non_negative": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2027-01-01 16:27:00.000000",
+ "modified_by": "Administrator",
+ "module": "Namaq",
+ "name": "Store Rules",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Namaq Owner",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

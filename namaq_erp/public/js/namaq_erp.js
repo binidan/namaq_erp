@@ -44,7 +44,7 @@
 						<div class="namaq-top-navbar-left">
 							<a href="/desk" class="namaq-brand-link" title="${__("Home")}">
 								<span class="namaq-brand-logo-wrap">
-									<img src="/assets/namaq_erp/images/namaq-icon.png" alt="Logo" class="namaq-brand-logo" />
+									<img src="/assets/namaq_erp/images/namaq-icon.png?v=2" alt="Logo" class="namaq-brand-logo" />
 								</span>
 							</a>
 						</div>
@@ -344,6 +344,33 @@
 		}
 	};
 
+	const sortStockBalanceByItem = (report) => {
+		if (!report || !Array.isArray(report.data) || report.data.length < 2) return;
+		if (report._namaqLastSortedData === report.data) return;
+
+		const hasTrailingTotal = Boolean(
+			report.raw_data?.add_total_row && !report.report_settings?.tree
+		);
+		const dataLen = hasTrailingTotal ? report.data.length - 1 : report.data.length;
+		if (dataLen < 2) return;
+
+		const items = report.data.slice(0, dataLen);
+		items.sort((a, b) => {
+			const itemCmp = String(a?.item_code || "").localeCompare(String(b?.item_code || ""));
+			if (itemCmp !== 0) return itemCmp;
+			return String(a?.warehouse || "").localeCompare(String(b?.warehouse || ""));
+		});
+
+		for (let i = 0; i < dataLen; i++) {
+			report.data[i] = items[i];
+		}
+		report._namaqLastSortedData = report.data;
+
+		if (typeof report.render_datatable === "function") {
+			report.render_datatable();
+		}
+	};
+
 	const customizeReportView = () => {
 		try {
 			const route = frappe.get_route ? frappe.get_route() : [];
@@ -366,6 +393,8 @@
 
 			if (reportName === "Gross Profit") {
 				applyGrossProfitDefaults(report);
+			} else if (reportName === "Stock Balance") {
+				sortStockBalanceByItem(report);
 			}
 
 			const hiddenCols = config.hiddenColumns;
@@ -539,6 +568,131 @@
 		];
 	};
 
+	let _minStockCache = { value: null, ts: 0 };
+
+	const fetchMinStockQty = async () => {
+		const now = Date.now();
+		if (_minStockCache.value !== null && now - _minStockCache.ts < 10000) {
+			return _minStockCache.value;
+		}
+		const r = await frappe.call({ method: "namaq_erp.low_stock.get_min_stock_qty" });
+		const val = flt(r?.message || 0);
+		_minStockCache = { value: val, ts: now };
+		return val;
+	};
+
+	const highlightStockBalanceCells = (report, $reportWrapper, lowItemSet) => {
+		const visibleCols = (report.columns || []).filter((c) => !c.hidden);
+		const balOffset = visibleCols.findIndex((c) => (c.fieldname || c.id) === "bal_qty");
+		if (balOffset < 0) return;
+
+		const colIndex = balOffset + 1;
+		$reportWrapper
+			.find(`.dt-row-header .dt-cell--col-${colIndex}`)
+			.addClass("namaq-bal-qty-header");
+
+		$reportWrapper.find(".dt-scrollable .dt-row").each((_, rowEl) => {
+			const rowIdx = parseInt(rowEl.getAttribute("data-row-index"), 10);
+			const src = Number.isInteger(rowIdx) ? report.data[rowIdx] : null;
+			const $cell = $(rowEl).find(`.dt-cell--col-${colIndex}`);
+			if (!$cell.length) return;
+
+			$cell.addClass("namaq-bal-qty-col");
+			const isLow = Boolean(src && !src.is_total_row && lowItemSet.has(src.item_code));
+			$cell.toggleClass("namaq-low-stock-cell", isLow);
+		});
+	};
+
+	const renderLowStockBanner = async (report, $reportWrapper) => {
+		try {
+			const minQty = await fetchMinStockQty();
+			let $banner = $reportWrapper.find(".namaq-low-stock-banner");
+			if (minQty <= 0) {
+				$banner.remove();
+				highlightStockBalanceCells(report, $reportWrapper, new Set());
+				return;
+			}
+
+			const hasTrailingTotal = Boolean(
+				report.raw_data?.add_total_row && !report.report_settings?.tree
+			);
+			const dataLen = hasTrailingTotal
+				? Math.max(0, report.data.length - 1)
+				: report.data.length;
+
+			const totalsByItem = {};
+			for (let i = 0; i < dataLen; i++) {
+				const src = report.data[i];
+				if (!src || src.is_total_row || !src.item_code) continue;
+				if (!totalsByItem[src.item_code]) {
+					totalsByItem[src.item_code] = {
+						item_code: src.item_code,
+						item_name: src.item_name || src.item_code,
+						qty: 0,
+					};
+				}
+				totalsByItem[src.item_code].qty += flt(src.bal_qty);
+			}
+
+			const lowItems = Object.values(totalsByItem)
+				.filter((item) => item.qty < minQty)
+				.sort((a, b) => a.qty - b.qty);
+			const lowItemSet = new Set(lowItems.map((item) => item.item_code));
+
+			highlightStockBalanceCells(report, $reportWrapper, lowItemSet);
+
+			if (!lowItems.length) {
+				$banner.remove();
+				return;
+			}
+
+			if (!$banner.length) {
+				$banner = $(`<div class="namaq-low-stock-banner"></div>`);
+				const $kpi = $reportWrapper.find(".namaq-report-kpi-row");
+				if ($kpi.length) {
+					$kpi.after($banner);
+				} else {
+					$reportWrapper.prepend($banner);
+				}
+			}
+
+			const chips = lowItems
+				.map((item) => {
+					const code = frappe.utils.escape_html(item.item_code);
+					const name = frappe.utils.escape_html(item.item_name);
+					return `<button type="button" class="namaq-low-stock-chip" data-item="${code}" title="${name}">
+						<strong>${code}</strong> (${format_number(item.qty, null, 2)})
+					</button>`;
+				})
+				.join("");
+
+			$banner.html(`
+				<span class="namaq-low-stock-title">${__("Low Stock (below {0})", [format_number(minQty, null, 2)])}:</span>
+				<div class="namaq-low-stock-chips">${chips}</div>
+			`);
+
+			$banner.off("click.namaq_low_stock").on("click.namaq_low_stock", ".namaq-low-stock-chip", function () {
+				const code = $(this).attr("data-item") || "";
+				const visibleCols = (report.columns || []).filter((c) => !c.hidden);
+				const itemColOffset = visibleCols.findIndex((c) => (c.fieldname || c.id) === "item_code");
+				const itemColIdx = itemColOffset >= 0 ? itemColOffset + 1 : 1;
+				const filterEl = $reportWrapper
+					.find(`.dt-row-filter .dt-filter.dt-input[data-col-index="${itemColIdx}"]`)
+					.get(0);
+				if (filterEl) {
+					const nextVal = filterEl.value === code ? "" : code;
+					filterEl.value = nextVal;
+					// frappe-datatable binds 'keydown' on .dt-filter (columnmanager.js)
+					filterEl.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+					filterEl.dispatchEvent(new Event("input", { bubbles: true }));
+					setTimeout(renderReportCards, 360);
+				}
+			});
+		} catch (e) {
+			// Never interrupt report rendering
+		}
+	};
+
 	const renderReportCards = () => {
 		try {
 			const route = frappe.get_route ? frappe.get_route() : [];
@@ -560,6 +714,9 @@
 					: getGrossProfitCards(report, $reportWrapper);
 
 			renderKpiCardBar($reportWrapper, cards);
+			if (reportName === "Stock Balance") {
+				renderLowStockBanner(report, $reportWrapper);
+			}
 		} catch (e) {
 			// Never interrupt report rendering
 		}
@@ -700,7 +857,7 @@
 				(discPctDf ? Boolean(discPctDf.hidden) : true) && (discAmtDf ? Boolean(discAmtDf.hidden) : true);
 			const discReadOnly = Boolean(discPctDf?.read_only) && Boolean(discAmtDf?.read_only);
 			const grandTotalHidden = grandTotalDf ? Boolean(grandTotalDf.hidden) : false;
-			const subtotalHidden = grandTotalHidden;
+			const subtotalHidden = grandTotalHidden || (tplHidden && taxesHidden && discHidden);
 
 			// If all summary fields are hidden via Customize Form, skip rendering the card
 			if (tplHidden && taxesHidden && subtotalHidden && discHidden && grandTotalHidden) {
@@ -1015,17 +1172,65 @@
 		proto._namaqDirectUploadPatched = true;
 	};
 
+	const itemImageCache = {};
+
+	const fetchMissingGridItemImages = (frm, itemCodes) => {
+		const missing = [...new Set(itemCodes)].filter(
+			(code) => code && !(code in itemImageCache)
+		);
+		if (!missing.length) return;
+
+		missing.forEach((code) => {
+			itemImageCache[code] = null;
+		});
+
+		frappe.db
+			.get_list("Item", {
+				filters: { name: ["in", missing] },
+				fields: ["name", "image"],
+				limit: missing.length,
+			})
+			.then((rows) => {
+				let updated = false;
+				(rows || []).forEach((r) => {
+					itemImageCache[r.name] = r.image || "";
+				});
+				missing.forEach((code) => {
+					if (itemImageCache[code] === null) itemImageCache[code] = "";
+				});
+				(frm?.fields_dict?.items?.grid?.grid_rows || []).forEach((gridRow) => {
+					const code = gridRow.doc?.item_code;
+					if (code && !gridRow.doc?.image && itemImageCache[code]) {
+						gridRow.doc.image = itemImageCache[code];
+						updated = true;
+					}
+				});
+				if (updated) renderGridItemThumbnails(frm);
+			})
+			.catch(() => {});
+	};
+
 	const renderGridItemThumbnails = (frm) => {
 		try {
 			const gridRows = frm?.fields_dict?.items?.grid?.grid_rows;
 			if (!Array.isArray(gridRows)) return;
 
+			const codesMissingImage = [];
+
 			gridRows.forEach((gridRow) => {
 				const $cell = $(gridRow.row).find('[data-fieldname="item_code"]').first();
 				if (!$cell.length) return;
 
-				const imgUrl = gridRow.doc?.image;
+				const code = gridRow.doc?.item_code;
+				let imgUrl = gridRow.doc?.image;
+				if (!imgUrl && code && itemImageCache[code]) {
+					imgUrl = itemImageCache[code];
+					gridRow.doc.image = imgUrl;
+				}
 				if (!imgUrl) {
+					if (code && !(code in itemImageCache)) {
+						codesMissingImage.push(code);
+					}
 					$cell.removeClass("namaq-has-item-thumb").children(".namaq-grid-item-thumb").remove();
 					return;
 				}
@@ -1065,6 +1270,10 @@
 				}
 				$thumb.data("preview-title", titleText);
 			});
+
+			if (codesMissingImage.length) {
+				fetchMissingGridItemImages(frm, codesMissingImage);
+			}
 		} catch (e) {
 			// Never interrupt grid rendering
 		}
@@ -1161,6 +1370,39 @@
 		}
 	};
 
+	const redirectNonAdminFromDesktop = (attempt = 0) => {
+		try {
+			if (
+				!frappe.session?.user ||
+				frappe.session.user === "Administrator" ||
+				frappe.user?.has_role?.("System Manager")
+			) {
+				return;
+			}
+			const path = (window.location.pathname || "").replace(/\/+$/, "");
+			if (path !== "/desk" && path !== "/app") return;
+
+			const sidebar = frappe.app?.sidebar;
+			if (!sidebar || typeof sidebar.app_landing_route !== "function") {
+				if (attempt < 15) {
+					setTimeout(() => redirectNonAdminFromDesktop(attempt + 1), 100);
+				}
+				return;
+			}
+
+			const erpApp =
+				(frappe.boot?.app_data || []).find((a) => a.app_name === "erpnext") ||
+				frappe.boot?.app_data?.[0];
+			const target = sidebar.app_landing_route(erpApp);
+			const cleanTarget = (target || "").replace(/\/+$/, "");
+			if (!cleanTarget || cleanTarget === "/desk" || cleanTarget === "/app") return;
+
+			frappe.set_route(target);
+		} catch (e) {
+			// Never interrupt desk navigation
+		}
+	};
+
 	const scheduleSummaryRender = (frm) => {
 		clearTimeout(frm._namaqSummaryTimer);
 		frm._namaqSummaryTimer = setTimeout(() => {
@@ -1173,11 +1415,13 @@
 	$(function () {
 		applyNamaqPolish();
 		patchItemDirectImageUpload();
+		redirectNonAdminFromDesktop();
 		setTimeout(setupTopNavbar, 150);
 		$(document).on("shown.bs.dropdown click", ".menu-btn-group, .custom-btn-group, .dropdown-help", () => {
 			setTimeout(applyNamaqPolish, 20);
 		});
 		$(document).on("page-change", () => {
+			redirectNonAdminFromDesktop();
 			applyNamaqPolish();
 			setupTopNavbar();
 			setTimeout(() => {
@@ -1268,6 +1512,58 @@
 				},
 			});
 		});
+		const syncPurchaseInvoicePaidAmount = (frm) => {
+			if (frm.doc.docstatus !== 0 || !cint(frm.doc.is_paid)) {
+				frm._namaqLastAutoPaidAmount = 0;
+				return;
+			}
+			const target = flt(
+				frm.doc.disable_rounded_total
+					? frm.doc.grand_total
+					: frm.doc.rounded_total || frm.doc.grand_total
+			);
+			const current = flt(frm.doc.paid_amount);
+			if (target > 0 && (current === 0 || current === flt(frm._namaqLastAutoPaidAmount))) {
+				frm._namaqLastAutoPaidAmount = target;
+				if (current !== target) {
+					frm.set_value("paid_amount", target);
+				}
+			}
+		};
+
+		frappe.ui.form.on("Item", {
+			refresh(frm) {
+				if (frm.fields_dict?.standard_rate) {
+					frm.set_df_property("standard_rate", "depends_on", "eval:doc.is_sales_item");
+					frm.toggle_display("standard_rate", Boolean(frm.doc.is_sales_item));
+				}
+			},
+		});
+
+		frappe.ui.form.on("Purchase Invoice", {
+			is_paid(frm) {
+				setTimeout(() => syncPurchaseInvoicePaidAmount(frm), 50);
+			},
+			mode_of_payment(frm) {
+				setTimeout(() => syncPurchaseInvoicePaidAmount(frm), 50);
+			},
+			grand_total(frm) {
+				syncPurchaseInvoicePaidAmount(frm);
+			},
+		});
+
+		frappe.ui.form.on("Stock Reconciliation", {
+			refresh(frm) {
+				if (frm.doc.purpose !== "Adjustment Entry") {
+					frm.set_df_property("purpose", "options", [
+						"",
+						"Opening Stock",
+						"Stock Reconciliation",
+					]);
+				}
+			},
+		});
+
 		frappe.ui.form.on("Quotation", {
 			refresh(frm) {
 				setTimeout(() => {
